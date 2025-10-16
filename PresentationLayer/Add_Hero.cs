@@ -12,7 +12,7 @@ namespace PRG_282_Project_.PresentationLayer
     public class Add_Hero
     {
         // Create List Of Objects
-        public List<Hero> Heroes = new List<Hero> { };
+        public static List<Hero> Heroes = new List<Hero> { };
 
         public int ID { get; set; }
         public string Name { get; set; }

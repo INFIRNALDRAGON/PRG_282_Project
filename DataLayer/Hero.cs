@@ -10,7 +10,6 @@ namespace PRG_282_Project_.DataLayer
     {
         public int ID { get; set; }
         public string Name { get; set; }
-
         public int Age { get; set; }
         public string Superpower { get; set; }
         public int Hero_Exam_Score { get; set; }
@@ -32,8 +31,5 @@ namespace PRG_282_Project_.DataLayer
             Rank = rank;
             Threat_Level = threat_Level;
         }
-
-
-
     }
 }

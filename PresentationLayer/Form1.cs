@@ -1,0 +1,200 @@
+﻿using PRG_282_Project_.DataLayer;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.IO;
+using PRG_282_Project_.PresentationLayer;
+using PRG_282_Project_.DataLayer;
+using System.Threading;
+//using PRG_282_Project_.BusinessLayer;
+
+namespace PRG_282_Project_
+{
+  
+    public partial class Form1 : Form
+    {
+        public string File_Name = "HeroData.txt";
+        DataTable dt = new DataTable();
+        public Form1()
+        {
+            InitializeComponent();
+            
+            dt.Columns.Add("ID", typeof(int));
+            dt.Columns.Add("Name", typeof(string));
+            dt.Columns.Add("Age", typeof(string));
+            dt.Columns.Add("Superpower", typeof(string));
+            dt.Columns.Add("Exam Score", typeof(string));
+            dt.Columns.Add("Rank", typeof(char));
+            dt.Columns.Add("Threat Level", typeof(string));
+            dataGridView1.DataSource = dt;
+            
+
+        }
+        string currentfield = null;
+        int freeid = 1;
+        bool dataloaded = false;
+
+        private void btn_Add_Hero_Click(object sender, EventArgs e)
+        {
+            if (!dataloaded)
+            {
+                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+            try
+            {
+                AddHeroInput();
+            }
+            catch (FormatException)
+            {
+                MessageBox.Show($"Invalid input in {currentfield} field.", "Format Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+        }
+
+        private void AddHeroInput()
+        {
+            //ADD Hero Code
+
+            //Capture data from mform into variables
+
+            currentfield = "ID";
+            int ID = int.Parse(tb_Id.Text); //Waiting for input from Regardt about lists and stuff. On hold until response is received
+            foreach (Hero hero in Add_Hero.Heroes)
+            {
+                if (ID == hero.ID)
+                {
+                    throw new Exception($"ID of {ID} already exists in table.");
+                }
+            }
+
+            currentfield = "Name";
+            string Name = tb_Name.Text;
+            if (Name.Length < 3)
+            {
+                throw new FormatException();
+            }
+
+            currentfield = "Age";
+            int Age = int.Parse(tb_Age.Text);
+            if (Age < 18)
+            {
+                throw new Exception("Hero not eligible for registration.");
+            }
+
+            currentfield = "Superpower";
+            string Superpower = tb_Superpower.Text;
+            if (Superpower.Length < 3)
+            {
+                throw new FormatException();
+            }
+
+            currentfield = "Hero Exam Score";
+            int Exam_Score = int.Parse(tb_Exam_Score.Text);
+            if (Exam_Score < 0 || Exam_Score > 100)
+            {
+                throw new FormatException();
+            }
+
+
+            Add_Hero Adder = new Add_Hero();
+
+            Adder.HeroAdd(ID, Name, Age, Superpower, Exam_Score);
+            MessageBox.Show("Hero added successfully", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+
+            FileStream fs = new FileStream(File_Name, FileMode.Create, FileAccess.Write);
+            StreamWriter sw = new StreamWriter(fs);
+
+            foreach (Hero hero in Add_Hero.Heroes)
+            {
+                sw.WriteLine($"{hero.ID}%{hero.Name}%{hero.Age}%{hero.Superpower}%{hero.Hero_Exam_Score}%{hero.Rank}%{hero.Threat_Level}");
+
+            }
+
+
+            tb_Id.Clear();
+            tb_Name.Clear();
+            tb_Age.Clear();
+            tb_Superpower.Clear();
+            tb_Exam_Score.Clear();
+
+            freeid++;
+
+            sw.Close();
+            fs.Close();
+        }
+
+
+        private void btn_view_heroes_Click(object sender, EventArgs e)
+        {
+            if (File.Exists(File_Name))
+            {
+                dt.Clear();
+                Add_Hero.Heroes.Clear();
+                using (StreamReader sr = new StreamReader(File_Name))
+                {
+                    string newline;
+                    while ((newline = sr.ReadLine()) != null)
+                    {
+                        DataRow dr = dt.NewRow();
+                        string[] values = newline.Split('%');
+                        for (int i = 0; i < values.Length; i++)
+                        {
+                            dr[i] = values[i];
+                        }
+                        dt.Rows.Add(dr);
+                        Hero hero = new Hero(int.Parse(values[0]), values[1], int.Parse(values[2]), values[3], int.Parse(values[4]), char.Parse(values[5]), values[6]);
+                        Add_Hero.Heroes.Add(hero);
+                        if (hero.ID == freeid)
+                        {
+                            freeid++;
+                        }
+                    }
+                    sr.Close();
+
+                }
+                MessageBox.Show("Data loaded succesfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                dataloaded = true;
+            }
+           
+        }
+
+        public async void NothingToSee()
+        { 
+            pictureBox1.Visible = true;
+            dataGridView1.SendToBack();
+            await Task.Delay(2500);
+            dataGridView1.BringToFront();
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            NothingToSee();
+        }
+
+        private void btnNextAvailable_Click(object sender, EventArgs e)
+        {
+            if (!dataloaded)
+            {
+                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+            else
+            {
+                tb_Id.Text = freeid.ToString();
+            }
+        }
+    }
+}
+
