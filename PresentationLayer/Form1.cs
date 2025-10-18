@@ -166,9 +166,9 @@ namespace PRG_282_Project_
 
                 }
                 MessageBox.Show("Data loaded succesfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                dataloaded = true;
+                
             }
-           
+            dataloaded = true;
         }
 
         public async void NothingToSee()
