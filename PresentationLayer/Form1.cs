@@ -12,7 +12,8 @@ using System.IO;
 using PRG_282_Project_.PresentationLayer;
 using PRG_282_Project_.DataLayer;
 using System.Threading;
-//using PRG_282_Project_.BusinessLayer;
+using Microsoft.VisualBasic;// For InputBox
+using PRG_282_Project_.BuisnessLayer;
 
 namespace PRG_282_Project_
 {
@@ -20,7 +21,14 @@ namespace PRG_282_Project_
     public partial class Form1 : Form
     {
         public string File_Name = "HeroData.txt";
-        DataTable dt = new DataTable();
+        public DataTable dt = new DataTable();
+
+        public void UpdatedData(DataTable table)
+        {
+            dt = table;
+            dataGridView1.DataSource = dt;
+        }
+
         public Form1()
         {
             InitializeComponent();
@@ -166,9 +174,8 @@ namespace PRG_282_Project_
 
                 }
                 MessageBox.Show("Data loaded succesfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                dataloaded = true;
             }
-           
+            dataloaded = true;
         }
 
         public async void NothingToSee()
@@ -252,6 +259,62 @@ namespace PRG_282_Project_
                 MessageBox.Show("Report saved successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
+
+        private void btnUpdate_Click(object sender, EventArgs e)
+        {
+            // Ask the user for an ID (returns string)
+            string input = Interaction.InputBox("Enter hero ID:", "Update Hero", freeid.ToString());
+
+            // If user cancelled or submitted empty string, do nothing
+            if (string.IsNullOrWhiteSpace(input))
+                return;
+
+            // Parse safely
+            if (!int.TryParse(input, out int ID))
+            {
+                MessageBox.Show("Invalid ID. Please enter a numeric value.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            // Find the hero object
+            Hero found = Add_Hero.Heroes.FirstOrDefault(h => h.ID == ID);
+            if (found == null)
+            {
+                MessageBox.Show($"No hero with ID {ID} found.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            // Open the Update form passing the actual Hero instance
+            using (var updateForm = new PRG_282_Project_.BuisnessLayer.Update(found))
+            {
+                if (updateForm.ShowDialog(this) == DialogResult.OK)
+                {
+                    // Try to update the DataTable row bound to the grid
+                    DataRow row = dt.Rows.Cast<DataRow>().FirstOrDefault(r => Convert.ToInt32(r["ID"]) == found.ID);
+                    if (row != null)
+                    {
+                        row["Name"] = found.Name;
+                        row["Age"] = found.Age.ToString();
+                        row["Superpower"] = found.Superpower;
+                        row["Exam Score"] = found.Hero_Exam_Score.ToString();
+                        row["Rank"] = found.Rank;
+                        row["Threat Level"] = found.Threat_Level;
+                    }
+                    else
+                    {
+                        // If the row isn't found for some reason, repopulate the DataTable from the list
+                        dt.Clear();
+                        foreach (var hero in Add_Hero.Heroes)
+                        {
+                            dt.Rows.Add(hero.ID, hero.Name, hero.Age.ToString(), hero.Superpower, hero.Hero_Exam_Score.ToString(), hero.Rank, hero.Threat_Level);
+                        }
+                    }
+
+                    // Ensure grid redraws
+                    dataGridView1.Refresh();
+                }
+            }
+}
     }
 }
 
