@@ -128,14 +128,14 @@ namespace PRG_282_Project_.BuisnessLayer
                 
                 
 
-            sw.Close();
+                sw.Close();
                 fs.Close();
 
-            // Refresh DataTable in Form1
+           
            
 
-            // Close with OK so caller (Form1) can refresh UI or save file as needed
-            this.DialogResult = DialogResult.OK;
+                // Close with OK so caller (Form1) can refresh UI or save file as needed
+                this.DialogResult = DialogResult.OK;
                 this.Close();
             
             

@@ -262,8 +262,14 @@ namespace PRG_282_Project_
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
+            if (!dataloaded)
+            {
+                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
             // Ask the user for an ID (returns string)
-            string input = Interaction.InputBox("Enter hero ID:", "Update Hero", freeid.ToString());
+            string input = Interaction.InputBox("Enter hero ID:", "Update Hero", "1");
 
             // If user cancelled or submitted empty string, do nothing
             if (string.IsNullOrWhiteSpace(input))
