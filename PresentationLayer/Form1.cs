@@ -134,6 +134,8 @@ namespace PRG_282_Project_
 
             freeid++;
 
+            FreeIDChecker();
+
             sw.Close();
             fs.Close();
         }
@@ -159,14 +161,12 @@ namespace PRG_282_Project_
                         dt.Rows.Add(dr);
                         Hero hero = new Hero(int.Parse(values[0]), values[1], int.Parse(values[2]), values[3], int.Parse(values[4]), char.Parse(values[5]), values[6]);
                         Add_Hero.Heroes.Add(hero);
-                        if (hero.ID == freeid)
-                        {
-                            freeid++;
-                        }
                     }
                     sr.Close();
 
                 }
+
+                FreeIDChecker();
                 MessageBox.Show("Data loaded succesfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
@@ -370,12 +370,46 @@ namespace PRG_282_Project_
                 MessageBox.Show($"No hero with ID {ID} found.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
 
+            FreeIDChecker();
         }
 
         private void btnCloseReport_Click(object sender, EventArgs e)
         {
             this.Size = new Size(1038, 462);
             grpBoxReport.Visible = false;
+        }
+
+        private void FreeIDChecker()
+        {
+            freeid++;
+            bool freeid_conflict = false;
+            foreach (Hero hero in Add_Hero.Heroes)
+            {
+                if (freeid == hero.ID)
+                {
+                    freeid_conflict = true;
+                }
+            }
+
+            if (freeid_conflict)
+            {
+                freeid = 1;
+                while (freeid_conflict)
+                {
+                    foreach (Hero hero in Add_Hero.Heroes)
+                    {
+                        if (freeid == hero.ID)
+                        {
+                            freeid++;
+                            freeid_conflict = true;
+                        }
+                        else
+                        {
+                            freeid_conflict = false;
+                        }
+                    }
+                }
+            }
         }
     }
 }
