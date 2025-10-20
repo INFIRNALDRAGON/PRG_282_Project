@@ -269,7 +269,7 @@ namespace PRG_282_Project_
             }
 
             // Confirm update or prompt for ID
-            bool Conformation = MessageBox.Show("Do you want to update the currently selected hero. If no is selected The Hero ID will be required", "Update Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
+            bool Conformation = MessageBox.Show("Do you want to update the selected hero?\n Select 'no' to update by ID", "Update Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
 
             int ID = -1;
@@ -363,7 +363,7 @@ namespace PRG_282_Project_
             }
 
             // Confirm deletion or prompt for ID
-            bool Conformation = MessageBox.Show("Do you want to delete the currently selected hero. If no is selected The Hero ID will be required", "Delete Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
+            bool Conformation = MessageBox.Show("Do you want to delete the selected hero?\n Select 'no' to delete by ID", "Delete Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 
 
             int ID = -1;
