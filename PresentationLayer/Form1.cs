@@ -268,17 +268,48 @@ namespace PRG_282_Project_
                 return;
             }
 
-            // Ask the user for an ID (returns string)
-            string input = Interaction.InputBox("Enter hero ID:", "Update Hero", "1");
+            // Confirm update or prompt for ID
+            bool Conformation = MessageBox.Show("Do you want to update the currently selected hero. If no is selected The Hero ID will be required", "Update Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
 
-            // If user cancelled or submitted empty string, do nothing
-            if (string.IsNullOrWhiteSpace(input))
-                return;
 
-            // Parse safely
-            if (!int.TryParse(input, out int ID))
+            int ID = -1;
+
+            if (Conformation)
             {
-                MessageBox.Show("Invalid ID. Please enter a numeric value.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+
+                foreach (DataGridViewRow row in dataGridView1.SelectedRows)
+                {
+                    ID = Convert.ToInt32(row.Cells["ID"].Value);
+                }
+
+            }
+            else
+            {
+                // Prompt for ID
+                string input = Interaction.InputBox("Enter hero ID:", "Update Hero", "1");
+
+                // If user cancelled or submitted empty string, do nothing
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    MessageBox.Show("Update cancelled.", "Cancel", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+
+
+                // Parse safely
+                if (!int.TryParse(input, out ID))
+                {
+                    MessageBox.Show("Invalid ID. Please enter a numeric value.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
+            }
+
+
+
+
+            if (ID == -1)
+            {
+                MessageBox.Show("Please select a hero to update in the data grid view.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
                 return;
             }
 
@@ -331,15 +362,46 @@ namespace PRG_282_Project_
                 return;
             }
 
+            // Confirm deletion or prompt for ID
+            bool Conformation = MessageBox.Show("Do you want to delete the currently selected hero. If no is selected The Hero ID will be required", "Delete Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes;
+
+
             int ID = -1;
 
-            
-
-            foreach (DataGridViewRow row in dataGridView1.SelectedRows)
+            if (Conformation)
             {
-                ID = Convert.ToInt32(row.Cells["ID"].Value);
+                // Get ID from selected row
+                foreach (DataGridViewRow row in dataGridView1.SelectedRows)
+                {
+                    ID = Convert.ToInt32(row.Cells["ID"].Value);
+                }
+
+            }
+            else
+            {
+
+                // Prompt for ID
+                string input = Interaction.InputBox("Enter hero ID:", "Delete Hero", "1");
+
+                // If user cancelled or submitted empty string, do nothing
+                if (string.IsNullOrWhiteSpace(input))
+                {
+                    MessageBox.Show("Deletion cancelled.", "Cancel", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                    
+
+                // Parse safely
+                if (!int.TryParse(input, out ID))
+                {
+                    MessageBox.Show("Invalid ID. Please enter a numeric value.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+                }
             }
 
+
+
+            // Validate ID
             if (ID == -1)
             {
                 MessageBox.Show("Please select a hero to delete in the data grid view.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
