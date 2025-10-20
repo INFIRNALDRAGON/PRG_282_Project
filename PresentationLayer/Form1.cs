@@ -48,7 +48,7 @@ namespace PRG_282_Project_
 
         private void btn_Add_Hero_Click(object sender, EventArgs e)
         {
-            
+            //Runs entire adding method under a try catch due to how exceptions are handled in it. Will throw a unique message box for specific errors, or a generic message box for generic errors.
             try
             {
                 AddHeroInput();
@@ -185,23 +185,28 @@ namespace PRG_282_Project_
             dataGridView1.BringToFront();
         }
 
+        //Nothing to see here
         private void Form1_Load(object sender, EventArgs e)
         {
             NothingToSee();
         }
 
+
+        //Button to automatically select a free ID. Won't give the smallest free ID, but will always give some free ID. Just for if user is too lazy to type in an ID on their own.
         private void btnNextAvailable_Click(object sender, EventArgs e)
         {
             tb_Id.Text = freeid.ToString();
         }
 
+        //Button to generate a report of the existing data. Will give prompt to ask if user wants to save that summary, and will display it on a new section of the form.
         private void btnGenReport_Click(object sender, EventArgs e)
         {
+            //Create instance of summarizer class
             Summarizer sum = new Summarizer();
 
-            this.Size = new Size(1204, 462);
-            grpBoxReport.Visible = true;
-            lblSummary.Text = sum.Summarize(Add_Hero.Heroes);
+            this.Size = new Size(1204, 462); //Creates new space for report section
+            grpBoxReport.Visible = true; //Makes report section visible
+            lblSummary.Text = sum.Summarize(Add_Hero.Heroes); //Places whatever the summary output is into the new report section
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)

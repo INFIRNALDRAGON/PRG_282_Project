@@ -24,6 +24,7 @@ namespace PRG_282_Project_.DataLayer
                 return "No data to summarize.";
             }
 
+            //Goes through each entry in the Heroes list and adds its data to the totals
             foreach (Hero hero in data)
             {
                 tothero++;
@@ -49,13 +50,17 @@ namespace PRG_282_Project_.DataLayer
                 }
             }
 
+            //Then calculates necessary averages
             avgage = totage / tothero;
             avgscore = totscore / tothero;
 
+            //Creates a report string to be returned to main program
             string report = $"Average age: \t{avgage}\nAverage score:\t{avgscore}\n\nTotal heroes:\t{tothero}\n\nTotal S:\t\t{totS}\nTotal A:\t\t{totA}\nTotal B:\t\t{totB}\nTotal C:\t\t{totC}";
 
+            //Saving prompt
             bool save = MessageBox.Show($"{report}\n\nDo you want to save this report to file?", "Report", MessageBoxButtons.YesNo, MessageBoxIcon.Information).ToString() == "Yes";
 
+            //If "yes" is clicked on above prompt, otherwise continues
             if (save)
             {
                 try
@@ -68,6 +73,7 @@ namespace PRG_282_Project_.DataLayer
                 }
             }
 
+            //Returns report string
             return report;
         }
 
