@@ -45,15 +45,10 @@ namespace PRG_282_Project_
         }
         string currentfield = null;
         int freeid = 1;
-        bool dataloaded = false;
 
         private void btn_Add_Hero_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            
             try
             {
                 AddHeroInput();
@@ -174,7 +169,12 @@ namespace PRG_282_Project_
                 }
                 MessageBox.Show("Data loaded succesfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            dataloaded = true;
+
+            btnDelete.Enabled = true;
+            btnGenReport.Enabled = true;
+            btnUpdate.Enabled = true;
+            btnNextAvailable.Enabled = true;
+            btn_Add.Enabled = true;
         }
 
         public async void NothingToSee()
@@ -192,32 +192,21 @@ namespace PRG_282_Project_
 
         private void btnNextAvailable_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-            }
-            else
-            {
-                tb_Id.Text = freeid.ToString();
-            }
+            tb_Id.Text = freeid.ToString();
         }
 
         private void btnGenReport_Click(object sender, EventArgs e)
         {
             Summarizer sum = new Summarizer();
 
-
-
-            sum.Summarize(Add_Hero.Heroes);
+            this.Size = new Size(1204, 462);
+            grpBoxReport.Visible = true;
+            lblSummary.Text = sum.Summarize(Add_Hero.Heroes);
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            
 
             // Ask the user for an ID (returns string)
             string input = Interaction.InputBox("Enter hero ID:", "Update Hero", "1");
@@ -276,11 +265,7 @@ namespace PRG_282_Project_
         private void btnDelete_Click(object sender, EventArgs e)
         {
 
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            
 
             int ID = -1;
 

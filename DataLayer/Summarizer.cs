@@ -11,12 +11,18 @@ namespace PRG_282_Project_.DataLayer
 {
     public class Summarizer
     {
-        Summarizer() { }
+        public Summarizer() { }
 
-        string Summarize(List<Hero> data)
+        public string Summarize(List<Hero> data)
         {
             int tothero = 0, totage = 0, totscore = 0, totS = 0, totA = 0, totB = 0, totC = 0;
             double avgage = 0, avgscore = 0;
+
+            if (data.Count == 0)
+            {
+                MessageBox.Show("No data to summarize.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return "No data to summarize.";
+            }
 
             foreach (Hero hero in data)
             {
