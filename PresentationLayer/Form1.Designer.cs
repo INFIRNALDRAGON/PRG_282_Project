@@ -51,6 +51,7 @@ namespace PRG_282_Project_
             this.label1 = new System.Windows.Forms.Label();
             this.grpBoxReport = new System.Windows.Forms.GroupBox();
             this.lblSummary = new System.Windows.Forms.Label();
+            this.btnCloseReport = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.grpBoxReport.SuspendLayout();
@@ -250,6 +251,7 @@ namespace PRG_282_Project_
             // 
             // grpBoxReport
             // 
+            this.grpBoxReport.Controls.Add(this.btnCloseReport);
             this.grpBoxReport.Controls.Add(this.lblSummary);
             this.grpBoxReport.Location = new System.Drawing.Point(1017, 9);
             this.grpBoxReport.Name = "grpBoxReport";
@@ -266,6 +268,16 @@ namespace PRG_282_Project_
             this.lblSummary.Name = "lblSummary";
             this.lblSummary.Size = new System.Drawing.Size(0, 13);
             this.lblSummary.TabIndex = 0;
+            // 
+            // btnCloseReport
+            // 
+            this.btnCloseReport.Location = new System.Drawing.Point(64, 375);
+            this.btnCloseReport.Name = "btnCloseReport";
+            this.btnCloseReport.Size = new System.Drawing.Size(89, 23);
+            this.btnCloseReport.TabIndex = 1;
+            this.btnCloseReport.Text = "Close Report";
+            this.btnCloseReport.UseVisualStyleBackColor = true;
+            this.btnCloseReport.Click += new System.EventHandler(this.btnCloseReport_Click);
             // 
             // Form1
             // 
@@ -332,6 +344,7 @@ namespace PRG_282_Project_
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.GroupBox grpBoxReport;
         private System.Windows.Forms.Label lblSummary;
+        private System.Windows.Forms.Button btnCloseReport;
     }
 }
 

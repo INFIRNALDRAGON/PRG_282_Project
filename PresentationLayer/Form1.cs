@@ -366,6 +366,12 @@ namespace PRG_282_Project_
             }
 
         }
+
+        private void btnCloseReport_Click(object sender, EventArgs e)
+        {
+            this.Size = new Size(1038, 462);
+            grpBoxReport.Visible = false;
+        }
     }
 }
 
