@@ -55,6 +55,7 @@
       <DependentUpon>Update.cs</DependentUpon>
     </Compile>
     <Compile Include="DataLayer\Hero.cs" />
+    <Compile Include="DataLayer\Summarizer.cs" />
     <Compile Include="PresentationLayer\Form1.cs">
       <SubType>Form</SubType>
     </Compile>
