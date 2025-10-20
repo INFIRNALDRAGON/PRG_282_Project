@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.IO;
 using PRG_282_Project_.PresentationLayer;
-using PRG_282_Project_.DataLayer;
 using System.Threading;
 using Microsoft.VisualBasic;// For InputBox
 using PRG_282_Project_.BuisnessLayer;
@@ -46,15 +45,10 @@ namespace PRG_282_Project_
         }
         string currentfield = null;
         int freeid = 1;
-        bool dataloaded = false;
 
         private void btn_Add_Hero_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            
             try
             {
                 AddHeroInput();
@@ -175,7 +169,12 @@ namespace PRG_282_Project_
                 }
                 MessageBox.Show("Data loaded succesfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            dataloaded = true;
+
+            btnDelete.Enabled = true;
+            btnGenReport.Enabled = true;
+            btnUpdate.Enabled = true;
+            btnNextAvailable.Enabled = true;
+            btn_Add.Enabled = true;
         }
 
         public async void NothingToSee()
@@ -193,80 +192,21 @@ namespace PRG_282_Project_
 
         private void btnNextAvailable_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-            }
-            else
-            {
-                tb_Id.Text = freeid.ToString();
-            }
+            tb_Id.Text = freeid.ToString();
         }
 
         private void btnGenReport_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            Summarizer sum = new Summarizer();
 
-            int tothero = 0, totage = 0, totscore = 0, totS = 0, totA = 0, totB = 0, totC = 0;
-            double avgage = 0, avgscore = 0;
-
-            foreach (Hero hero in Add_Hero.Heroes)
-            {
-                tothero++;
-                totage += hero.Age;
-                totscore += hero.Hero_Exam_Score;
-                switch (hero.Rank)
-                {
-                    case 'S':
-                        totS++;
-                        break;
-                    case 'A':
-                        totA++;
-                        break;
-                    case 'B':
-                        totB++;
-                        break;
-                    case 'C':
-                        totC++;
-                        break;
-                    default:
-                        MessageBox.Show($"No rank for hero {hero.ID} in Heroes database. Click OK to crash.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        throw new Exception("Calculation error at summary switch case");
-                }
-            }
-
-            avgage = totage / tothero;
-            avgscore = totscore / tothero;
-
-            string report = $"Average age: \t{avgage}\nAverage score:\t{avgscore}\n\nTotal heroes:\t{tothero}\n\nTotal S:\t\t{totS}\nTotal A:\t\t{totA}\nTotal B:\t\t{totB}\nTotal C:\t\t{totC}";
-
-            bool save = MessageBox.Show($"{report}\n\nDo you want to save this report to file?", "Report", MessageBoxButtons.YesNo, MessageBoxIcon.Information).ToString() == "Yes";
-
-            if (save)
-            {
-                FileStream fs = new FileStream("reports.txt", FileMode.Append, FileAccess.Write);
-                StreamWriter sw = new StreamWriter(fs);
-
-                sw.WriteLine($"Report generated on {DateTime.Now}:\n" + report + "\n\n");
-
-                sw.Close();
-                fs.Close();
-
-                MessageBox.Show("Report saved successfully.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+            this.Size = new Size(1204, 462);
+            grpBoxReport.Visible = true;
+            lblSummary.Text = sum.Summarize(Add_Hero.Heroes);
         }
 
         private void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            
 
             // Confirm update or prompt for ID
             bool Conformation = MessageBox.Show("Do you want to update the selected hero?\nSelect 'no' to update by ID", "Update Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
@@ -356,11 +296,7 @@ namespace PRG_282_Project_
         private void btnDelete_Click(object sender, EventArgs e)
         {
 
-            if (!dataloaded)
-            {
-                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-                return;
-            }
+            
 
             // Confirm deletion or prompt for ID
             bool Conformation = MessageBox.Show("Do you want to delete the selected hero?\nSelect 'no' to delete by ID", "Delete Hero", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
