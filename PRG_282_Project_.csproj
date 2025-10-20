@@ -47,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BuisnessLayer\Delete.cs" />
     <Compile Include="BuisnessLayer\Update.cs">
       <SubType>Form</SubType>
     </Compile>

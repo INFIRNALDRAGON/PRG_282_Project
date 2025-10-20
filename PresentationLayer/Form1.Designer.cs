@@ -159,6 +159,7 @@ namespace PRG_282_Project_
             this.dataGridView1.ReadOnly = true;
             this.dataGridView1.RowHeadersWidth = 51;
             this.dataGridView1.RowTemplate.Height = 24;
+            this.dataGridView1.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dataGridView1.Size = new System.Drawing.Size(1007, 495);
             this.dataGridView1.TabIndex = 8;
             // 
@@ -187,7 +188,7 @@ namespace PRG_282_Project_
             // btnNextAvailable
             // 
             this.btnNextAvailable.Location = new System.Drawing.Point(247, 47);
-            this.btnNextAvailable.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnNextAvailable.Margin = new System.Windows.Forms.Padding(4);
             this.btnNextAvailable.Name = "btnNextAvailable";
             this.btnNextAvailable.Size = new System.Drawing.Size(89, 50);
             this.btnNextAvailable.TabIndex = 16;
@@ -198,7 +199,7 @@ namespace PRG_282_Project_
             // btnGenReport
             // 
             this.btnGenReport.Location = new System.Drawing.Point(11, 464);
-            this.btnGenReport.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnGenReport.Margin = new System.Windows.Forms.Padding(4);
             this.btnGenReport.Name = "btnGenReport";
             this.btnGenReport.Size = new System.Drawing.Size(327, 44);
             this.btnGenReport.TabIndex = 18;
@@ -209,17 +210,18 @@ namespace PRG_282_Project_
             // btnDelete
             // 
             this.btnDelete.Location = new System.Drawing.Point(187, 396);
-            this.btnDelete.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnDelete.Margin = new System.Windows.Forms.Padding(4);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(151, 60);
             this.btnDelete.TabIndex = 19;
             this.btnDelete.Text = "Delete Hero";
             this.btnDelete.UseVisualStyleBackColor = true;
+            this.btnDelete.Click += new System.EventHandler(this.btnDelete_Click);
             // 
             // btnUpdate
             // 
             this.btnUpdate.Location = new System.Drawing.Point(11, 396);
-            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.btnUpdate.Margin = new System.Windows.Forms.Padding(4);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(151, 60);
             this.btnUpdate.TabIndex = 20;
