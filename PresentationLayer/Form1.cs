@@ -321,6 +321,53 @@ namespace PRG_282_Project_
                 }
             }
 }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+
+            if (!dataloaded)
+            {
+                MessageBox.Show("Please view heroes first.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            int ID = -1;
+
+            
+
+            foreach (DataGridViewRow row in dataGridView1.SelectedRows)
+            {
+                ID = Convert.ToInt32(row.Cells["ID"].Value);
+            }
+
+            if (ID == -1)
+            {
+                MessageBox.Show("Please select a hero to delete in the data grid view.", "Warning", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
+
+            Hero heroToRemove = Add_Hero.Heroes.FirstOrDefault(h => h.ID == ID);
+
+            if (heroToRemove != null)
+            {
+                Delete deleter = new Delete(heroToRemove);
+                // If deletion was confirmed and processed, remove from DataTable
+                if (!Add_Hero.Heroes.Contains(heroToRemove))
+                {
+                    DataRow row = dt.Rows.Cast<DataRow>().FirstOrDefault(r => Convert.ToInt32(r["ID"]) == ID);
+                    if (row != null)
+                    {
+                        dt.Rows.Remove(row);
+                    }
+                    dataGridView1.Refresh();
+                }
+            }
+            else
+            {
+                MessageBox.Show($"No hero with ID {ID} found.", "Not Found", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+
+        }
     }
 }
 
