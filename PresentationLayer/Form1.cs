@@ -72,7 +72,7 @@ namespace PRG_282_Project_
             //Capture data from mform into variables
 
             currentfield = "ID";
-            int ID = int.Parse(tb_Id.Text); //Waiting for input from Regardt about lists and stuff. On hold until response is received
+            int ID = int.Parse(tb_Id.Text); 
             foreach (Hero hero in Add_Hero.Heroes)
             {
                 if (ID == hero.ID)
@@ -131,8 +131,6 @@ namespace PRG_282_Project_
             tb_Age.Clear();
             tb_Superpower.Clear();
             tb_Exam_Score.Clear();
-
-            freeid++;
 
             FreeIDChecker();
 
@@ -296,7 +294,8 @@ namespace PRG_282_Project_
                     dataGridView1.Refresh();
                 }
             }
-}
+            FreeIDChecker();
+        }
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
@@ -381,7 +380,7 @@ namespace PRG_282_Project_
 
         private void FreeIDChecker()
         {
-            freeid++;
+            freeid = 1;
             bool freeid_conflict = false;
             foreach (Hero hero in Add_Hero.Heroes)
             {
@@ -393,7 +392,8 @@ namespace PRG_282_Project_
 
             if (freeid_conflict)
             {
-                freeid = 1;
+                Add_Hero.Heroes.Sort((x, y) => x.ID.CompareTo(y.ID));
+
                 while (freeid_conflict)
                 {
                     foreach (Hero hero in Add_Hero.Heroes)
@@ -401,11 +401,11 @@ namespace PRG_282_Project_
                         if (freeid == hero.ID)
                         {
                             freeid++;
-                            freeid_conflict = true;
                         }
                         else
                         {
                             freeid_conflict = false;
+                            break;
                         }
                     }
                 }

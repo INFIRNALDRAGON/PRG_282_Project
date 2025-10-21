@@ -50,8 +50,8 @@ namespace PRG_282_Project_
             this.btnUpdate = new System.Windows.Forms.Button();
             this.label1 = new System.Windows.Forms.Label();
             this.grpBoxReport = new System.Windows.Forms.GroupBox();
-            this.lblSummary = new System.Windows.Forms.Label();
             this.btnCloseReport = new System.Windows.Forms.Button();
+            this.lblSummary = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.grpBoxReport.SuspendLayout();
@@ -175,7 +175,7 @@ namespace PRG_282_Project_
             // 
             // btn_view_heroes
             // 
-            this.btn_view_heroes.Location = new System.Drawing.Point(7, 268);
+            this.btn_view_heroes.Location = new System.Drawing.Point(8, 268);
             this.btn_view_heroes.Margin = new System.Windows.Forms.Padding(2);
             this.btn_view_heroes.Name = "btn_view_heroes";
             this.btn_view_heroes.Size = new System.Drawing.Size(113, 49);
@@ -261,14 +261,6 @@ namespace PRG_282_Project_
             this.grpBoxReport.Text = "Summary Report";
             this.grpBoxReport.Visible = false;
             // 
-            // lblSummary
-            // 
-            this.lblSummary.AutoSize = true;
-            this.lblSummary.Location = new System.Drawing.Point(6, 16);
-            this.lblSummary.Name = "lblSummary";
-            this.lblSummary.Size = new System.Drawing.Size(0, 13);
-            this.lblSummary.TabIndex = 0;
-            // 
             // btnCloseReport
             // 
             this.btnCloseReport.Location = new System.Drawing.Point(64, 375);
@@ -278,6 +270,14 @@ namespace PRG_282_Project_
             this.btnCloseReport.Text = "Close Report";
             this.btnCloseReport.UseVisualStyleBackColor = true;
             this.btnCloseReport.Click += new System.EventHandler(this.btnCloseReport_Click);
+            // 
+            // lblSummary
+            // 
+            this.lblSummary.AutoSize = true;
+            this.lblSummary.Location = new System.Drawing.Point(6, 16);
+            this.lblSummary.Name = "lblSummary";
+            this.lblSummary.Size = new System.Drawing.Size(0, 13);
+            this.lblSummary.TabIndex = 0;
             // 
             // Form1
             // 
